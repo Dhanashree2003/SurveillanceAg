@@ -1,0 +1,8 @@
+crewai
+crewai-tools
+pandas
+fastapi
+uvicorn
+python-dotenv
+google-generativeai
+mysql-connector-python

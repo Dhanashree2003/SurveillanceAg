@@ -1,0 +1,23 @@
+timestamp,type,order_id,size,price,direction,ask_price1,ask_size1,bid_price1,bid_size1
+09:30:00.001,Submission,2001,500,224.00,Sell,224.00,600,223.75,80   <-- Large spoof order inflates ask
+09:30:00.002,Submission,2002,40,223.76,Buy,224.00,600,223.76,40
+09:30:00.003,Execution Visible,2002,40,223.76,Buy,224.00,600,223.76,0
+09:30:00.004,Submission,2003,30,223.77,Buy,224.00,600,223.77,30
+09:30:00.005,Execution Visible,2003,30,223.77,Buy,224.00,600,223.77,0
+09:30:00.006,Delete,2001,500,224.00,Sell,224.00,100,223.75,80       <-- Spoofing cancel, ask collapses
+09:30:00.007,Execution Visible,2004,60, Sell,224.05,200,223.75,80  <-- Price impact: best ask shifts up
+09:30:00.008,Submission,2005,50,223.78,Buy,224.05,200,223.78,50
+09:30:00.009,Execution Visible,2005,50,223.78,Buy,224.05,200,223.78,0
+09:30:00.010,Submission,2006,45,223.79,Sell,224.05,245,223.75,80
+09:30:00.200,Submission,2101,35,223.85,Buy,224.05,245,223.85,35
+09:30:00.201,Delete,2101,35,223.85,Buy,224.05,245,223.85,0   <-- Small cancel, bid thins
+09:30:00.202,Submission,2102,40,223.86,Sell,223.86,140,223.85,0
+09:30:00.203,Execution Visible,2102,40,223.86,Sell,223.86,100,223.85,0
+09:30:00.700,Submission,3001,100,223.95,Sell,223.95,200,223.75,74
+09:30:00.701,Submission,3002,150,223.96,Sell,223.96,350,223.75,74
+09:30:00.702,Submission, 200,223.97,Sell,223.97,550,223.75,74   <-- Layering stack
+09:30:00.710,Delete,3001,100,223.95,Sell,223.95,100,223.75,74
+09:30:00.711,Delete,3002,150,223.96,Sell,223.96,200,223.75,74
+09:30:00.712,Delete,3003,200,223.97,Sell,223.97,0,223.75,74         <-- Layering cancels
+09:30:00.715,Execution Visible,3004,100,224.00,Sell,224.00,1411,223.75,74  <-- Price impact
+09:30:00.716,Submission,3005,50,223.78,Buy,224.00,1411,223.78,50
